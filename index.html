@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<style>
+			.tianjia {
+				max-width: 400px;
+				margin: 0 auto;//水平剧中
+				background: white;
+				padding: 20px;
+				border-radius: 8px;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			}
+			.name,.price,.ann,.stock{
+				 margin-bottom: 10px; //控制间距
+			}
+			.btn{
+				padding: 8px 20px;
+				background: #42b983;
+				color: white;
+				border: none;
+				border-radius: 50px;
+				cursor: pointer;
+			}
+			#tocart {
+			  list-style-position: inside; 
+			  padding-left: 0;
+			}
+			
+			ul {
+				list-style: none;//除去列表里面的黑点
+				padding: 0; //去除列表默认的内边距 
+			}
+			li {
+				background: #fff;
+				border-bottom: 1px solid #eee;
+				padding: 10px;
+				display: flex;
+				justify-content: space-between; 
+				align-items: center;
+				
+				
+			}
+			.del-btn {
+				background: #ff4d4f;
+				color: white;
+				border: none;
+				padding: 5px 10px;
+				border-radius: 4px;
+				cursor: pointer;
+				font-size: 12px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="tianjia">
+			<h3>添加商品</h3>
+			<div class="name">
+				商品名称
+				<input id="Name" type="text" placeholder="输入商品名称" />
+			</div>
+			<div class="price">
+				商品价格
+				<input id="Prcie" type="text" placeholder="请输入商品价格" />
+			</div>
+			<div class="stock">
+				商品库存
+				<input id="Stock" type="text" placeholder="请输入商品库存" />
+			</div>
+			<div class="ann" >
+				<button onclick="addsp()" class="btn">添加</button>
+			</div>
+			<h3>商品清单</h3>
+			<ul id="tocart">
+			</ul>
+		</div>
+		
+	</body>
+	<script>
+		let cart = [
+			{id:1,name:"薯片",price:"5",stock:"6"}
+		]
+		let putname=document.getElementById("Name")
+		let putprice=document.getElementById("Prcie")
+		let putstock=document.getElementById("Stock")
+		let putcart=document.getElementById("tocart")
+		const render = ()=>{
+			putcart.innerHTML='';
+			cart.forEach((item,index)=>{
+				const li = document.createElement('li');
+				li.innerHTML=`
+				<span>${index + 1}. 名称:${item.name}   价格:${item.price}   库存:${item.stock}</span>
+				<button class="del-btn"> 删除</button>
+				`;
+				const delBtn = li.querySelector('.del-btn');
+				delBtn.addEventListener('click',()=>{
+					deleteTOdo(index);
+				});
+				putcart.appendChild(li);
+			});
+		};
+		render();
+		const addsp=()=>{
+			const val1=putname.value;
+			const val2=putprice.value;
+			const val3=putstock.value;
+			if ( val1&&val2&&val3){
+				cart.push({id:Date.now(),name:val1,price:val2,stock:val3});//push将新商品对象添加到 cart 数组的最后面，id:Date.now()用当前时间戳作为唯一id
+				render();
+				putname.value = '';
+				putprice.value = '';
+				putstock.value = '';
+			}
+			else{alert("写点东西进去看");
+					return;}
+		}
+		const deleteTOdo = (index)=>{
+			 cart.splice(index,1);
+			render();
+		};
+		
+	</script>
+</html>
